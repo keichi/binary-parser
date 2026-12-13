@@ -1379,6 +1379,18 @@ function compositeParserTests(
 
         expect(parser.sizeOf()).toStrictEqual(1 + 4 + 10 + 2 + 3 + 8);
       });
+      it("should return NaN for a seek whose length is not a number", () => {
+        const byName = new Parser().uint8("len").seek("len").uint8("x");
+        expect(byName.sizeOf()).toBeNaN();
+
+        const byFunction = new Parser()
+          .uint8("len")
+          .skip(function (this: any) {
+            return this.len;
+          })
+          .uint8("x");
+        expect(byFunction.sizeOf()).toBeNaN();
+      });
       it("should count size for long parser chains", () => {
         const parser = new Parser();
         for (let i = 0; i < 20000; ++i) parser.uint8(`a${i}`);

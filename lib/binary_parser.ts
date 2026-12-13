@@ -1102,9 +1102,13 @@ export class Parser {
       }
       size = this.options.length * elementSize;
 
-      // if this a skip
-    } else if (this.type === "seek") {
-      size = this.options.length as number;
+      // if this is a fixed length skip (a variable name or a function
+      // cannot be resolved statically, and would be concatenated as a string)
+    } else if (
+      this.type === "seek" &&
+      typeof this.options.length === "number"
+    ) {
+      size = this.options.length;
 
       // if this is a nested parser
     } else if (this.type === "nest") {
